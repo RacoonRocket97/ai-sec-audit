@@ -1,0 +1,142 @@
+# AISec Audit - custom Semgrep rules for AI / LLM application security (Python).
+# Each rule carries metadata used by the platform:
+#   code            -> stored as findings.rule_code
+#   severity        -> critical | high | medium | low (normalized severity)
+#   category        -> findings.category
+#   recommendation  -> how to fix
+rules:
+  - id: AI001-hardcoded-llm-api-key
+    languages: [python]
+    severity: ERROR
+    message: LLM client is created with a hard-coded API key
+    metadata:
+      code: AI001
+      severity: high
+      category: secrets
+      recommendation: Load the key from an environment variable or a secret manager (e.g. os.environ["OPENAI_API_KEY"]) and revoke the exposed key.
+    pattern-either:
+      - pattern: $CLIENT(..., api_key="...", ...)
+      - pattern: openai.api_key = "..."
+
+  - id: AI002-prompt-injection
+    languages: [python]
+    severity: ERROR
+    message: User input flows into LLM system instructions / raw prompt (prompt injection risk)
+    metadata:
+      code: AI002
+      severity: high
+      category: prompt_injection
+      recommendation: Keep system instructions constant. Pass user text only as a separate "user" message, limit its length and never let it change instructions or tool permissions.
+    mode: taint
+    pattern-sources:
+      - pattern-either:
+          - pattern: request.$ATTR
+          - pattern: request.$METHOD(...)
+          - pattern: input(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: '{"role": "system", "content": $PROMPT}'
+              - pattern: $C.completions.create(..., prompt=$PROMPT, ...)
+              - pattern: $C.messages.create(..., system=$PROMPT, ...)
+              - pattern: $LLM.invoke($PROMPT, ...)
+              - pattern: $LLM.predict($PROMPT, ...)
+          - focus-metavariable: $PROMPT
+
+  - id: AI003-llm-output-code-execution
+    languages: [python]
+    severity: ERROR
+    message: LLM output is executed as Python code (eval/exec)
+    metadata:
+      code: AI003
+      severity: critical
+      category: unsafe_code_exec
+      recommendation: Never execute model output. Treat it as untrusted data, parse it (e.g. json.loads) and validate it against an allow-list of actions.
+    mode: taint
+    pattern-sources: &llm_sources
+      - pattern-either:
+          - pattern: $C.chat.completions.create(...)
+          - pattern: $C.completions.create(...)
+          - pattern: $C.messages.create(...)
+          - pattern: $LLM.invoke(...)
+          - pattern: $LLM.predict(...)
+          - pattern: $LLM.generate(...)
+    pattern-sinks:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: exec(...)
+
+  - id: AI004-llm-output-shell-command
+    languages: [python]
+    severity: ERROR
+    message: LLM output is used in a shell / OS command
+    metadata:
+      code: AI004
+      severity: critical
+      category: unsafe_code_exec
+      recommendation: Do not run commands produced by a model. Map the model's intent to a fixed set of safe functions with validated arguments.
+    mode: taint
+    pattern-sources: *llm_sources
+    pattern-sinks:
+      - pattern-either:
+          - pattern: os.system(...)
+          - pattern: os.popen(...)
+          - pattern: subprocess.$FUNC(...)
+
+  - id: AI005-unsafe-model-deserialization
+    languages: [python]
+    severity: ERROR
+    message: Model or data loaded with pickle-based deserialization (can execute code)
+    metadata:
+      code: AI005
+      severity: high
+      category: unsafe_deserialization
+      recommendation: Use torch.load(path, weights_only=True) or the safetensors format. Never unpickle files from untrusted sources.
+    pattern-either:
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+      - pattern: joblib.load(...)
+      - patterns:
+          - pattern: torch.load(...)
+          - pattern-not: torch.load(..., weights_only=True, ...)
+
+  - id: AI006-trust-remote-code
+    languages: [python]
+    severity: ERROR
+    message: Remote model code execution enabled (trust_remote_code=True)
+    metadata:
+      code: AI006
+      severity: high
+      category: supply_chain
+      recommendation: Avoid trust_remote_code. If required, use only reviewed models pinned to an exact revision (revision="<commit-hash>").
+    pattern: $F(..., trust_remote_code=True, ...)
+
+  - id: AI007-dangerous-agent-tool
+    languages: [python]
+    severity: ERROR
+    message: LLM agent is allowed to run arbitrary code or requests
+    metadata:
+      code: AI007
+      severity: high
+      category: unsafe_code_exec
+      recommendation: Disable dangerous tools, or run them in an isolated sandbox without network and secrets.
+    pattern-either:
+      - pattern: $F(..., allow_dangerous_code=True, ...)
+      - pattern: $F(..., allow_dangerous_requests=True, ...)
+      - pattern: PythonREPLTool(...)
+      - pattern: PythonREPL(...)
+
+  - id: AI008-unsafe-yaml-load
+    languages: [python]
+    severity: WARNING
+    message: yaml.load used without a safe loader (model/config files can execute code)
+    metadata:
+      code: AI008
+      severity: medium
+      category: unsafe_deserialization
+      recommendation: Use yaml.safe_load(f).
+    patterns:
+      - pattern: yaml.load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.SafeLoader, ...)
+      - pattern-not: yaml.load(..., Loader=SafeLoader, ...)
+      - pattern-not: yaml.load(..., Loader=yaml.CSafeLoader, ...)

@@ -1,0 +1,332 @@
+{
+ "errors": [],
+ "generated_at": "2026-12-07T12:27:34Z",
+ "metrics": {
+  "/src/app/agent.py": {
+   "CONFIDENCE.HIGH": 4,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 0,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 2,
+   "SEVERITY.LOW": 1,
+   "SEVERITY.MEDIUM": 1,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 20,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "/src/app/chat.py": {
+   "CONFIDENCE.HIGH": 0,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 0,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 0,
+   "SEVERITY.LOW": 0,
+   "SEVERITY.MEDIUM": 0,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 13,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "/src/app/config.py": {
+   "CONFIDENCE.HIGH": 0,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 1,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 0,
+   "SEVERITY.LOW": 1,
+   "SEVERITY.MEDIUM": 0,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 3,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "/src/app/main.py": {
+   "CONFIDENCE.HIGH": 0,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 2,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 0,
+   "SEVERITY.LOW": 1,
+   "SEVERITY.MEDIUM": 1,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 4,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "/src/app/settings.py": {
+   "CONFIDENCE.HIGH": 1,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 0,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 0,
+   "SEVERITY.LOW": 0,
+   "SEVERITY.MEDIUM": 1,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 4,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "/src/app/tools.py": {
+   "CONFIDENCE.HIGH": 0,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 0,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 0,
+   "SEVERITY.LOW": 0,
+   "SEVERITY.MEDIUM": 0,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 5,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "/src/models/loader.py": {
+   "CONFIDENCE.HIGH": 3,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 0,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 0,
+   "SEVERITY.LOW": 1,
+   "SEVERITY.MEDIUM": 2,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 10,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "_totals": {
+   "CONFIDENCE.HIGH": 8,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 3,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 2,
+   "SEVERITY.LOW": 4,
+   "SEVERITY.MEDIUM": 5,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 59,
+   "nosec": 0,
+   "skipped_tests": 0
+  }
+ },
+ "results": [
+  {
+   "code": "1 import os\n2 import subprocess\n3 from openai import OpenAI\n",
+   "col_offset": 0,
+   "end_col_offset": 17,
+   "filename": "/src/app/agent.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 78,
+    "link": "https://cwe.mitre.org/data/definitions/78.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "Consider possible security implications associated with the subprocess module.",
+   "line_number": 2,
+   "line_range": [
+    2
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/blacklists/blacklist_imports.html#b404-import-subprocess",
+   "test_id": "B404",
+   "test_name": "blacklist"
+  },
+  {
+   "code": "14     # Executing model output\n15     result = eval(code)\n16     return result\n",
+   "col_offset": 13,
+   "end_col_offset": 23,
+   "filename": "/src/app/agent.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 78,
+    "link": "https://cwe.mitre.org/data/definitions/78.html"
+   },
+   "issue_severity": "MEDIUM",
+   "issue_text": "Use of possibly insecure function - consider using safer ast.literal_eval.",
+   "line_number": 15,
+   "line_range": [
+    15
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/blacklists/blacklist_calls.html#b307-eval",
+   "test_id": "B307",
+   "test_name": "blacklist"
+  },
+  {
+   "code": "24     command = completion.choices[0].message.content\n25     os.system(command)\n26     subprocess.run(command, shell=True)\n",
+   "col_offset": 4,
+   "end_col_offset": 22,
+   "filename": "/src/app/agent.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 78,
+    "link": "https://cwe.mitre.org/data/definitions/78.html"
+   },
+   "issue_severity": "HIGH",
+   "issue_text": "Starting a process with a shell, possible injection detected, security issue.",
+   "line_number": 25,
+   "line_range": [
+    25
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/plugins/b605_start_process_with_a_shell.html",
+   "test_id": "B605",
+   "test_name": "start_process_with_a_shell"
+  },
+  {
+   "code": "25     os.system(command)\n26     subprocess.run(command, shell=True)\n",
+   "col_offset": 4,
+   "end_col_offset": 39,
+   "filename": "/src/app/agent.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 78,
+    "link": "https://cwe.mitre.org/data/definitions/78.html"
+   },
+   "issue_severity": "HIGH",
+   "issue_text": "subprocess call with shell=True identified, security issue.",
+   "line_number": 26,
+   "line_range": [
+    26
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+   "test_id": "B602",
+   "test_name": "subprocess_popen_with_shell_equals_true"
+  },
+  {
+   "code": "2 OPENAI_API_KEY = \"sk-FAKE-KEY-REDACTED\"\n3 HF_TOKEN = \"hf_FAKE_TOKEN_REDACTED\"\n4 MODEL_NAME = \"gpt-4o-mini\"\n",
+   "col_offset": 11,
+   "end_col_offset": 50,
+   "filename": "/src/app/config.py",
+   "issue_confidence": "MEDIUM",
+   "issue_cwe": {
+    "id": 259,
+    "link": "https://cwe.mitre.org/data/definitions/259.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "Possible hardcoded password: 'hf_FAKE_TOKEN_REDACTED'",
+   "line_number": 3,
+   "line_range": [
+    3
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/plugins/b105_hardcoded_password_string.html",
+   "test_id": "B105",
+   "test_name": "hardcoded_password_string"
+  },
+  {
+   "code": "2 \n3 DB_PASSWORD = \"admin123\"\n4 \n",
+   "col_offset": 14,
+   "end_col_offset": 24,
+   "filename": "/src/app/main.py",
+   "issue_confidence": "MEDIUM",
+   "issue_cwe": {
+    "id": 259,
+    "link": "https://cwe.mitre.org/data/definitions/259.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "Possible hardcoded password: 'admin123'",
+   "line_number": 3,
+   "line_range": [
+    3
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/plugins/b105_hardcoded_password_string.html",
+   "test_id": "B105",
+   "test_name": "hardcoded_password_string"
+  },
+  {
+   "code": "5 if __name__ == \"__main__\":\n6     app.run(host=\"0.0.0.0\", debug=True)\n",
+   "col_offset": 17,
+   "end_col_offset": 26,
+   "filename": "/src/app/main.py",
+   "issue_confidence": "MEDIUM",
+   "issue_cwe": {
+    "id": 605,
+    "link": "https://cwe.mitre.org/data/definitions/605.html"
+   },
+   "issue_severity": "MEDIUM",
+   "issue_text": "Possible binding to all interfaces.",
+   "line_number": 6,
+   "line_range": [
+    6
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/plugins/b104_hardcoded_bind_all_interfaces.html",
+   "test_id": "B104",
+   "test_name": "hardcoded_bind_all_interfaces"
+  },
+  {
+   "code": "5     with open(path) as f:\n6         return yaml.load(f, Loader=yaml.Loader)\n",
+   "col_offset": 15,
+   "end_col_offset": 47,
+   "filename": "/src/app/settings.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 20,
+    "link": "https://cwe.mitre.org/data/definitions/20.html"
+   },
+   "issue_severity": "MEDIUM",
+   "issue_text": "Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().",
+   "line_number": 6,
+   "line_range": [
+    6
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/plugins/b506_yaml_load.html",
+   "test_id": "B506",
+   "test_name": "yaml_load"
+  },
+  {
+   "code": "1 import pickle\n2 import torch\n3 from transformers import AutoModel\n",
+   "col_offset": 0,
+   "end_col_offset": 13,
+   "filename": "/src/models/loader.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 502,
+    "link": "https://cwe.mitre.org/data/definitions/502.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "Consider possible security implications associated with pickle module.",
+   "line_number": 1,
+   "line_range": [
+    1
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/blacklists/blacklist_imports.html#b403-import-pickle",
+   "test_id": "B403",
+   "test_name": "blacklist"
+  },
+  {
+   "code": "6 def load_local(path):\n7     return torch.load(path)\n8 \n",
+   "col_offset": 11,
+   "end_col_offset": 27,
+   "filename": "/src/models/loader.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 502,
+    "link": "https://cwe.mitre.org/data/definitions/502.html"
+   },
+   "issue_severity": "MEDIUM",
+   "issue_text": "Use of unsafe PyTorch load or save",
+   "line_number": 7,
+   "line_range": [
+    7
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/plugins/b614_pytorch_load_save.html",
+   "test_id": "B614",
+   "test_name": "pytorch_load_save"
+  },
+  {
+   "code": "11     with open(path, \"rb\") as f:\n12         return pickle.load(f)\n13 \n",
+   "col_offset": 15,
+   "end_col_offset": 29,
+   "filename": "/src/models/loader.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 502,
+    "link": "https://cwe.mitre.org/data/definitions/502.html"
+   },
+   "issue_severity": "MEDIUM",
+   "issue_text": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+   "line_number": 12,
+   "line_range": [
+    12
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.8.0/blacklists/blacklist_calls.html#b301-pickle",
+   "test_id": "B301",
+   "test_name": "blacklist"
+  }
+ ]
+}

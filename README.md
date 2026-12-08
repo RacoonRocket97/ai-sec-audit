@@ -54,7 +54,7 @@ copy frontend\.env.example frontend\.env
 docker compose up -d                          # MySQL on localhost:3307
 docker build -t aisec-bandit:latest scanners/bandit
 docker pull returntocorp/semgrep:latest
-docker pull ghcr.io/gitleaks/gitleaks:latest
+docker pull ghcr.io/gitleaks/gitleaks:v8.21.2
 
 cd backend
 npm install
@@ -67,7 +67,7 @@ npm install
 npm run dev                                   # UI on http://localhost:5173
 ```
 - API docs: http://localhost:4000/api/docs
-- Demo vulnerable app: `node samples/generate-sample.js` → `samples/out/vulnerable-ai-app.zip`
+- Demo vulnerable app: `cd backend; npm run sample` → `samples/out/vulnerable-ai-app.zip`
 
 ## Tests (planned)
 ```powershell

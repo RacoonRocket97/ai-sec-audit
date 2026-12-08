@@ -63,7 +63,7 @@ flowchart LR
 | Styling | Plain CSS (one `styles.css`) | — | No library to learn/explain |
 | E2E tests | @playwright/test | ^1.49 | One critical user scenario |
 | Database | MySQL (Docker image `mysql:8.4`) | 8.4 LTS | Approved by brief, relational fits our data |
-| Scanners | `returntocorp/semgrep`, `ghcr.io/gitleaks/gitleaks`, `aisec-bandit` (local build of `python:3.12-slim` + bandit) | Semgrep 1.187.0 (verified on dev PC) | Open-source static analyzers |
+| Scanners | `returntocorp/semgrep`, `ghcr.io/gitleaks/gitleaks:v8.21.2`, `aisec-bandit` (local build of `python:3.12-slim` + bandit 1.8.0) | Semgrep 1.187.0 (verified on dev PC), Gitleaks 8.21.2 (pinned) | Open-source static analyzers |
 
 Images are configurable in `backend/.env` (`SEMGREP_IMAGE`, `GITLEAKS_IMAGE`, `BANDIT_IMAGE`).
 
@@ -83,10 +83,10 @@ ai-sec-audit/
 ├── scanners/
 │   ├── bandit/Dockerfile
 │   └── semgrep-rules/ai-security.yml
-├── samples/
-│   └── generate-sample.js           # writes a demo vulnerable app + zip (output gitignored)
+├── samples/out/                     # generated demo app + zip (gitignored)
 ├── backend/
 │   ├── package.json  .env.example  .sequelizerc  jest.config.js
+│   ├── scripts/generate-sample.js   # npm run sample -> samples/out/vulnerable-ai-app.zip
 │   ├── src/
 │   │   ├── server.js                # starts HTTP server
 │   │   ├── app.js                   # builds Express app (used by tests too)
@@ -102,14 +102,16 @@ ai-sec-audit/
 │   │   ├── services/                # auth.service.js, project.service.js, scan.service.js,
 │   │   │   │                        # finding.service.js, admin.service.js
 │   │   │   └── scanner/
+│   │   │       ├── ScanError.js     # user-safe scan error
 │   │   │       ├── zip.service.js   # safe extraction
 │   │   │       ├── docker.runner.js # runs one container with limits + timeout
+│   │   │       ├── tools.js         # semgrep / gitleaks / bandit container commands
 │   │   │       ├── scan.runner.js   # orchestrates a scan end-to-end
 │   │   │       └── parsers/         # semgrep.parser.js, gitleaks.parser.js, bandit.parser.js
 │   │   ├── middleware/              # authenticate.js, requireRole.js, validate.js,
 │   │   │                            # upload.js, errorHandler.js, notFound.js
 │   │   ├── validators/              # common.validators.js, auth.validators.js, project.validators.js, ...
-│   │   ├── utils/                   # ApiError.js, asyncHandler.js, pagination.js, constants.js, severity.js
+│   │   ├── utils/                   # ApiError.js, asyncHandler.js, pagination.js, constants.js, severity.js, redact.js
 │   │   └── docs/openapi.yaml
 │   ├── storage/                     # gitignored: uploads/, workspaces/
 │   └── tests/
@@ -173,10 +175,11 @@ sequenceDiagram
   A->>FS: safe extract → workspaces/<scanId>/src (traversal/symlink/size checks)
   A->>DB: status=running
   loop semgrep, gitleaks, bandit
-    A->>D: docker run --rm --network none --read-only -v src:/src:ro --memory 512m --cpus 1 (timeout 120s)
+    A->>D: docker run --rm --network none --cap-drop ALL --mount src:/src,readonly --memory 1g --cpus 1 (timeout 120s)
     D-->>A: JSON report
     A->>A: parser → normalized findings
   end
+  A->>A: read code snippet from extracted files, redact secrets
   A->>DB: bulk INSERT findings, counts, status=completed (or failed + error_message)
   A->>FS: delete upload + workspace
   loop every 3 s while queued/running
@@ -222,7 +225,7 @@ Rules: scans run **in-process asynchronously** (no queue server), max 2 concurre
 | `ZIP_MAX_ENTRIES` / `ZIP_MAX_UNCOMPRESSED_MB` | 5000 / 100 | zip-bomb limits |
 | `SCAN_TIMEOUT_SEC` | 120 | per scanner |
 | `SCAN_MAX_CONCURRENT` | 2 | parallel scans |
-| `SEMGREP_IMAGE` / `GITLEAKS_IMAGE` / `BANDIT_IMAGE` | returntocorp/semgrep:latest / ghcr.io/gitleaks/gitleaks:latest / aisec-bandit:latest | scanner images |
+| `SEMGREP_IMAGE` / `GITLEAKS_IMAGE` / `BANDIT_IMAGE` | returntocorp/semgrep:latest / ghcr.io/gitleaks/gitleaks:v8.21.2 / aisec-bandit:latest | scanner images |
 | `SCANNERS_ENABLED` | semgrep,gitleaks,bandit | which tools run |
 
 Root `.env` for docker-compose: `MYSQL_ROOT_PASSWORD`, `MYSQL_USER`, `MYSQL_PASSWORD`.
@@ -241,8 +244,8 @@ Only `.env.example` files are committed.
 | XSS | React escapes output; snippets rendered as text in `<pre>`; never `dangerouslySetInnerHTML` |
 | Malicious upload | `.zip` extension + `PK\x03\x04` magic bytes, size limit, random server filename |
 | Zip slip / zip bomb | Each entry path normalized and must stay inside workspace; reject absolute, `..`, symlinks; entry-count and uncompressed-size limits |
-| Code execution | Uploaded code never executed; scanners are static analyzers in containers with `--network none`, read-only mount, `--memory`, `--cpus`, `--pids-limit`, timeout, `--rm` |
+| Code execution | Uploaded code never executed; scanners are static analyzers in containers with `--network none`, read-only source mount, `--cap-drop ALL`, `no-new-privileges`, `--memory 1g`, `--cpus 1`, `--pids-limit 256`, timeout (container killed), `--rm` |
 | Command injection | `child_process.execFile('docker', [args])` — no shell, paths built by server |
-| Secret leakage in results | Gitleaks run with `--redact`; snippets truncated to 500 chars |
+| Secret leakage in results | Gitleaks `--redact`; every finding passes `utils/redact.js` (known key patterns masked; all literals masked in `secrets` findings); snippets ≤ 500 chars |
 | Error leakage | `errorHandler` returns generic message for 500, logs details server-side only |
 | Data retention | Upload + extracted source deleted after scan |

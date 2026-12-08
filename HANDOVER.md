@@ -19,9 +19,9 @@ Read in this order:
 Then inspect the code: `git log --oneline`, `git status`, and the folders listed in ARCHITECTURE.md §3 that exist so far.
 
 ## 3. Current status
-- **Last completed (confirmed) stage:** Stage 3 (auth & roles)
-- **Delivered, awaiting user test:** Stage 4 (projects CRUD)
-- **Next action:** user runs Stage 4 checks. When confirmed → Stage 5 (scan engine: upload, safe zip, docker runner, parsers, semgrep rules). Reuse `projectService.findOwnedProject` for ownership.
+- **Last completed (confirmed) stage:** Stage 4 (projects CRUD)
+- **Delivered, awaiting user test:** Stage 5 (scan engine). Real Docker run on the Windows PC not yet confirmed.
+- **Next action:** user builds bandit image, pulls gitleaks v8.21.2, uploads the sample via curl.exe. When confirmed → Stage 6 (upload form + scans table on ProjectDetailPage, ScanDetailPage with polling, findings API GET /scans/:scanId/findings + PATCH /findings/:id). Reuse `scanService.findOwnedScan` for ownership.
 - **Known issues:** none. Note: backend tests require MySQL running (`docker compose up -d`).
 - **Environment verified on dev PC (2026-12-07):** Docker Desktop works (`hello-world` OK), `returntocorp/semgrep` image pulled, Semgrep 1.187.0. Git, Node.js LTS, VS Code installed via winget.
 - **Deadline:** defense ≈ Wed 2026-12-09; Canvas upload one day before the exam.

@@ -2,7 +2,7 @@
 
 Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` tested and confirmed by user · `[-]` dropped (see DECISIONS.md)
 
-**Current stage:** Stage 4 — projects CRUD delivered, waiting for user test
+**Current stage:** Stage 5 — scan engine delivered, waiting for user test
 **Last updated:** 2026-12-07
 
 ## Stage 0 — Repository & documentation
@@ -34,21 +34,21 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 - [x] S3.5 auth tests
 
 ## Stage 4 — Projects CRUD
-- [~] S4.1 project validators + pagination util
-- [~] S4.2 project service/controller/routes
-- [~] S4.3 frontend projects pages
-- [~] S4.4 project + pagination tests
+- [x] S4.1 project validators + pagination util
+- [x] S4.2 project service/controller/routes
+- [x] S4.3 frontend projects pages
+- [x] S4.4 project + pagination tests
 
 ## Stage 5 — Scan engine
-- [ ] S5.1 bandit Dockerfile + semgrep AI rules
-- [ ] S5.2 upload middleware
-- [ ] S5.3 safe zip extraction
-- [ ] S5.4 docker runner
-- [ ] S5.5 parsers + severity util
-- [ ] S5.6 scan runner
-- [ ] S5.7 scan service/controller/routes
-- [ ] S5.8 sample generator
-- [ ] S5.9 zip/parser/scan tests
+- [~] S5.1 bandit Dockerfile + semgrep AI rules
+- [~] S5.2 upload middleware
+- [~] S5.3 safe zip extraction
+- [~] S5.4 docker runner
+- [~] S5.5 parsers + severity util
+- [~] S5.6 scan runner
+- [~] S5.7 scan service/controller/routes
+- [~] S5.8 sample generator (`npm run sample`, D42)
+- [~] S5.9 zip/parser/scan tests
 
 ## Stage 6 — Scan & findings UI
 - [ ] S6.1 upload + scans table
@@ -82,3 +82,4 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 | 2026-12-07 | Stage 1 confirmed. Stage 2 delivered: 4 models, 4 migrations, 3 seeders, db scripts, model tests (9 tests total) (D27–D29) |
 | 2026-12-07 | Stage 2 confirmed. Stage 3 delivered: register/login/logout/me, JWT authenticate, requireRole, rate limit, React auth pages + guards; 25 backend tests; UI flow checked in headless Chrome (D30–D31) |
 | 2026-12-07 | Stage 3 confirmed. Stage 4 delivered: projects CRUD API (search/sort/pagination, ownership, scan summary), list/form/detail pages, Toast, ConfirmDialog, Pagination, EmptyState; fixed scan counter mapping bug (D32); 45 backend tests; UI flow + mobile checked in headless Chrome (D32–D37) |
+| 2026-12-07 | Stage 4 confirmed. Stage 5 delivered: upload middleware, safe zip extraction, docker runner, 3 parsers, 8 AI Semgrep rules, Bandit Dockerfile, scan runner (queue, partial failure, cleanup, restart recovery), redaction, scan API; 80 tests. Verified end-to-end with native scanners: sample → 27 findings, no secrets stored (D38–D45) |

@@ -12,9 +12,11 @@
     "db:migrate:undo:all": "sequelize-cli db:migrate:undo:all",
     "db:seed": "sequelize-cli db:seed:all",
     "db:reset": "sequelize-cli db:migrate:undo:all && sequelize-cli db:migrate && sequelize-cli db:seed:all",
-    "db:migrate:test": "sequelize-cli db:migrate:undo:all --env test && sequelize-cli db:migrate --env test"
+    "db:migrate:test": "sequelize-cli db:migrate:undo:all --env test && sequelize-cli db:migrate --env test",
+    "sample": "node scripts/generate-sample.js"
   },
   "dependencies": {
+    "adm-zip": "^0.5.18",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
@@ -24,6 +26,7 @@
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.10.0",
+    "multer": "^2.5.0",
     "mysql2": "^3.11.5",
     "sequelize": "^6.37.5"
   },

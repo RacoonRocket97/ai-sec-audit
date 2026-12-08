@@ -2,11 +2,13 @@
 const env = require('./config/env');
 const createApp = require('./app');
 const { sequelize } = require('./models');
+const scanRunner = require('./services/scanner/scan.runner');
 
 async function start() {
   try {
     await sequelize.authenticate();
     console.log('Database connected');
+    await scanRunner.recoverStaleScans(); // scans interrupted by a restart -> failed
   } catch (err) {
     console.warn(`Database not reachable (${err.message}). Is "docker compose up -d" running?`);
   }

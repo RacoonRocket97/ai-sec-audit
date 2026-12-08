@@ -113,11 +113,12 @@ Tasks
 Test
 ```powershell
 docker build -t aisec-bandit:latest scanners/bandit
-node samples/generate-sample.js
-# upload samples/out/vulnerable-ai-app.zip via Swagger/Postman or UI (Stage 6) 
-npm test -- zip parsers scans
+docker pull ghcr.io/gitleaks/gitleaks:v8.21.2
+cd backend; npm run sample
+# upload samples/out/vulnerable-ai-app.zip with curl.exe (UI comes in Stage 6)
+npm test
 ```
-Expected: scan goes queued → running → completed in < 2 min; findings from all 3 tools in DB.
+Expected: scan goes queued → running → completed in < 2 min; 27 findings (11 semgrep, 5 gitleaks, 11 bandit).
 Done when: real scan completes with findings; tests green; workspace folder empty after scan.
 Commit: `feat(scans): add secure upload, isolated docker scanners and result parsers`
 

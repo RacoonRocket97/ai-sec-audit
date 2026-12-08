@@ -1,0 +1,398 @@
+{
+ "version": "1.187.0",
+ "results": [
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI003-llm-output-code-execution",
+   "path": "/src/app/agent.py",
+   "start": {
+    "line": 15,
+    "col": 14,
+    "offset": 343
+   },
+   "end": {
+    "line": 15,
+    "col": 24,
+    "offset": 353
+   },
+   "extra": {
+    "message": "LLM output is executed as Python code (eval/exec)",
+    "metadata": {
+     "code": "AI003",
+     "severity": "critical",
+     "category": "unsafe_code_exec",
+     "recommendation": "Never execute model output. Treat it as untrusted data, parse it (e.g. json.loads) and validate it against an allow-list of actions."
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI004-llm-output-shell-command",
+   "path": "/src/app/agent.py",
+   "start": {
+    "line": 25,
+    "col": 5,
+    "offset": 615
+   },
+   "end": {
+    "line": 25,
+    "col": 23,
+    "offset": 633
+   },
+   "extra": {
+    "message": "LLM output is used in a shell / OS command",
+    "metadata": {
+     "code": "AI004",
+     "severity": "critical",
+     "category": "unsafe_code_exec",
+     "recommendation": "Do not run commands produced by a model. Map the model's intent to a fixed set of safe functions with validated arguments."
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI004-llm-output-shell-command",
+   "path": "/src/app/agent.py",
+   "start": {
+    "line": 26,
+    "col": 5,
+    "offset": 638
+   },
+   "end": {
+    "line": 26,
+    "col": 40,
+    "offset": 673
+   },
+   "extra": {
+    "message": "LLM output is used in a shell / OS command",
+    "metadata": {
+     "code": "AI004",
+     "severity": "critical",
+     "category": "unsafe_code_exec",
+     "recommendation": "Do not run commands produced by a model. Map the model's intent to a fixed set of safe functions with validated arguments."
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI001-hardcoded-llm-api-key",
+   "path": "/src/app/chat.py",
+   "start": {
+    "line": 5,
+    "col": 10,
+    "offset": 100
+   },
+   "end": {
+    "line": 5,
+    "col": 79,
+    "offset": 169
+   },
+   "extra": {
+    "message": "LLM client is created with a hard-coded API key",
+    "metadata": {
+     "code": "AI001",
+     "severity": "high",
+     "category": "secrets",
+     "recommendation": "Load the key from an environment variable or a secret manager (e.g. os.environ[\"OPENAI_API_KEY\"]) and revoke the exposed key."
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI002-prompt-injection",
+   "path": "/src/app/chat.py",
+   "start": {
+    "line": 15,
+    "col": 49,
+    "offset": 558
+   },
+   "end": {
+    "line": 15,
+    "col": 62,
+    "offset": 571
+   },
+   "extra": {
+    "message": "User input flows into LLM system instructions / raw prompt (prompt injection risk)",
+    "metadata": {
+     "code": "AI002",
+     "severity": "high",
+     "category": "prompt_injection",
+     "recommendation": "Keep system instructions constant. Pass user text only as a separate \"user\" message, limit its length and never let it change instructions or tool permissions."
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI008-unsafe-yaml-load",
+   "path": "/src/app/settings.py",
+   "start": {
+    "line": 6,
+    "col": 16,
+    "offset": 80
+   },
+   "end": {
+    "line": 6,
+    "col": 48,
+    "offset": 112
+   },
+   "extra": {
+    "message": "yaml.load used without a safe loader (model/config files can execute code)",
+    "metadata": {
+     "code": "AI008",
+     "severity": "medium",
+     "category": "unsafe_deserialization",
+     "recommendation": "Use yaml.safe_load(f)."
+    },
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI007-dangerous-agent-tool",
+   "path": "/src/app/tools.py",
+   "start": {
+    "line": 6,
+    "col": 14,
+    "offset": 169
+   },
+   "end": {
+    "line": 6,
+    "col": 30,
+    "offset": 185
+   },
+   "extra": {
+    "message": "LLM agent is allowed to run arbitrary code or requests",
+    "metadata": {
+     "code": "AI007",
+     "severity": "high",
+     "category": "unsafe_code_exec",
+     "recommendation": "Disable dangerous tools, or run them in an isolated sandbox without network and secrets."
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI007-dangerous-agent-tool",
+   "path": "/src/app/tools.py",
+   "start": {
+    "line": 7,
+    "col": 12,
+    "offset": 198
+   },
+   "end": {
+    "line": 7,
+    "col": 77,
+    "offset": 263
+   },
+   "extra": {
+    "message": "LLM agent is allowed to run arbitrary code or requests",
+    "metadata": {
+     "code": "AI007",
+     "severity": "high",
+     "category": "unsafe_code_exec",
+     "recommendation": "Disable dangerous tools, or run them in an isolated sandbox without network and secrets."
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI005-unsafe-model-deserialization",
+   "path": "/src/models/loader.py",
+   "start": {
+    "line": 7,
+    "col": 12,
+    "offset": 97
+   },
+   "end": {
+    "line": 7,
+    "col": 28,
+    "offset": 113
+   },
+   "extra": {
+    "message": "Model or data loaded with pickle-based deserialization (can execute code)",
+    "metadata": {
+     "code": "AI005",
+     "severity": "high",
+     "category": "unsafe_deserialization",
+     "recommendation": "Use torch.load(path, weights_only=True) or the safetensors format. Never unpickle files from untrusted sources."
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI005-unsafe-model-deserialization",
+   "path": "/src/models/loader.py",
+   "start": {
+    "line": 12,
+    "col": 16,
+    "offset": 185
+   },
+   "end": {
+    "line": 12,
+    "col": 30,
+    "offset": 199
+   },
+   "extra": {
+    "message": "Model or data loaded with pickle-based deserialization (can execute code)",
+    "metadata": {
+     "code": "AI005",
+     "severity": "high",
+     "category": "unsafe_deserialization",
+     "recommendation": "Use torch.load(path, weights_only=True) or the safetensors format. Never unpickle files from untrusted sources."
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.claude.ai-sec-audit.scanners.semgrep-rules.AI006-trust-remote-code",
+   "path": "/src/models/loader.py",
+   "start": {
+    "line": 16,
+    "col": 12,
+    "offset": 236
+   },
+   "end": {
+    "line": 16,
+    "col": 67,
+    "offset": 291
+   },
+   "extra": {
+    "message": "Remote model code execution enabled (trust_remote_code=True)",
+    "metadata": {
+     "code": "AI006",
+     "severity": "high",
+     "category": "supply_chain",
+     "recommendation": "Avoid trust_remote_code. If required, use only reviewed models pinned to an exact revision (revision=\"<commit-hash>\")."
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  }
+ ],
+ "errors": [],
+ "paths": {
+  "scanned": [
+   "/src/app/agent.py",
+   "/src/app/chat.py",
+   "/src/app/config.py",
+   "/src/app/main.py",
+   "/src/app/settings.py",
+   "/src/app/tools.py",
+   "/src/models/loader.py"
+  ]
+ },
+ "time": {
+  "rules": [],
+  "rules_parse_time": 0.0005669593811035156,
+  "profiling_times": {
+   "config_time": 0.1506786346435547,
+   "core_time": 0.4187171459197998,
+   "ignores_time": 6.222724914550781e-05,
+   "total_time": 0.5737416744232178
+  },
+  "parsing_time": {
+   "total_time": 0.03300809860229492,
+   "per_file_time": {
+    "mean": 0.004126012325286865,
+    "std_dev": 4.9201414110910946e-05
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "scanning_time": {
+   "total_time": 0.04268336296081543,
+   "per_file_time": {
+    "mean": 0.006097623280116491,
+    "std_dev": 7.657760273810264e-05
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "matching_time": {
+   "total_time": 0.007158756256103516,
+   "per_file_and_rule_time": {
+    "mean": 0.0008948445320129393,
+    "std_dev": 4.20628270703105e-06
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_rules_on_files": []
+  },
+  "tainting_time": {
+   "total_time": 0.0007686614990234375,
+   "per_def_and_rule_time": {
+    "mean": 9.608268737792969e-05,
+    "std_dev": 3.2824800655362196e-09
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_rules_on_defs": []
+  },
+  "fixpoint_timeouts": [],
+  "prefiltering": {
+   "project_level_time": 0.0,
+   "file_level_time": 0.0,
+   "rules_with_project_prefilters_ratio": 0.0,
+   "rules_with_file_prefilters_ratio": 1.0,
+   "rules_selected_ratio": 0.14285714285714285,
+   "rules_matched_ratio": 0.14285714285714285
+  },
+  "targets": [],
+  "total_bytes": 0,
+  "max_memory_bytes": 91918592
+ },
+ "engine_requested": "OSS",
+ "skipped_rules": [],
+ "profiling_results": []
+}
