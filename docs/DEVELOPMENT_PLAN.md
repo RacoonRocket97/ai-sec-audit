@@ -62,6 +62,7 @@ Test
 cd backend
 npm run db:reset
 docker compose exec mysql mysql -uaisec -p aisec_dev -e "SHOW TABLES; SELECT email, role FROM users;"
+npm test
 ```
 Expected: tables `users, projects, scans, findings, SequelizeMeta`; 3 users.
 Done when: reset runs without errors twice in a row; FKs visible in `SHOW CREATE TABLE findings`.

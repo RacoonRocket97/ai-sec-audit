@@ -1,11 +1,20 @@
-// Creates the Sequelize connection (database access layer).
-// Models and their associations are registered here in Stage 2.
-const { Sequelize } = require('sequelize');
+// Database access layer: creates the Sequelize connection, registers all models
+// and their associations (User 1-N Project 1-N Scan 1-N Finding).
+const { Sequelize, DataTypes } = require('sequelize');
 const env = require('../config/env');
 const dbConfig = require('../config/database')[env.nodeEnv];
 
 const sequelize = new Sequelize(dbConfig.database, dbConfig.username, dbConfig.password, dbConfig);
 
-const db = { sequelize, Sequelize };
+const models = {
+  User: require('./user')(sequelize, DataTypes),
+  Project: require('./project')(sequelize, DataTypes),
+  Scan: require('./scan')(sequelize, DataTypes),
+  Finding: require('./finding')(sequelize, DataTypes),
+};
 
-module.exports = db;
+Object.values(models).forEach((model) => {
+  if (model.associate) model.associate(models);
+});
+
+module.exports = { sequelize, Sequelize, ...models };

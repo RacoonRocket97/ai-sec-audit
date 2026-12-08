@@ -2,7 +2,7 @@
 
 Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` tested and confirmed by user · `[-]` dropped (see DECISIONS.md)
 
-**Current stage:** Stage 1 — scaffolding delivered, waiting for user test
+**Current stage:** Stage 2 — database layer delivered, waiting for user test
 **Last updated:** 2026-12-07
 
 ## Stage 0 — Repository & documentation
@@ -11,19 +11,20 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 - [x] S0.3 First commit pushed
 
 ## Stage 1 — Scaffolding
-- [~] S1.1 docker-compose MySQL + init.sql + root .env.example
-- [~] S1.2 backend package.json, .env.example, config/env.js
-- [~] S1.3 app.js / server.js with middleware
-- [~] S1.4 ApiError, asyncHandler, notFound, errorHandler
-- [~] S1.5 GET /api/health
-- [~] S1.6 frontend skeleton (Vite, router, api client, Navbar, NotFound, styles)
+- [x] S1.1 docker-compose MySQL + init.sql + root .env.example
+- [x] S1.2 backend package.json, .env.example, config/env.js
+- [x] S1.3 app.js / server.js with middleware
+- [x] S1.4 ApiError, asyncHandler, notFound, errorHandler
+- [x] S1.5 GET /api/health
+- [x] S1.6 frontend skeleton (Vite, router, api client, Navbar, NotFound, styles)
 
 ## Stage 2 — Database layer
-- [ ] S2.1 .sequelizerc (database config already created in Stage 1, D25)
-- [ ] S2.2 models + associations
-- [ ] S2.3 migrations (users, projects, scans, findings)
-- [ ] S2.4 seeders (users, projects, scans+findings)
-- [ ] S2.5 db scripts
+- [~] S2.1 .sequelizerc (database config already created in Stage 1, D25)
+- [~] S2.2 models + associations
+- [~] S2.3 migrations (users, projects, scans, findings)
+- [~] S2.4 seeders (users, projects, scans+findings)
+- [~] S2.5 db scripts
+- [~] S2.6 model tests + test DB setup (D28)
 
 ## Stage 3 — Authentication & roles
 - [ ] S3.1 auth validators + validate middleware
@@ -78,3 +79,4 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 |---|---|
 | 2026-12-07 | Plan created (Stage 0 docs delivered) |
 | 2026-12-07 | Stage 0 confirmed (repo pushed). Stage 1 delivered: docker-compose MySQL, Express skeleton, health endpoint, React skeleton, 3 backend tests (D24–D26) |
+| 2026-12-07 | Stage 1 confirmed. Stage 2 delivered: 4 models, 4 migrations, 3 seeders, db scripts, model tests (9 tests total) (D27–D29) |
