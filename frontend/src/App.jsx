@@ -7,10 +7,11 @@ import RegisterPage from './pages/RegisterPage.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
 import ProjectFormPage from './pages/ProjectFormPage.jsx';
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
+import ScanDetailPage from './pages/ScanDetailPage.jsx';
 import StatusPage from './pages/StatusPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
-// All routes of the app. Scan and admin pages are added in Stages 6-7.
+// All routes of the app. Admin pages are added in Stage 7.
 export default function App() {
   return (
     <>
@@ -30,6 +31,7 @@ export default function App() {
             <Route path="/projects/new" element={<ProjectFormPage />} />
             <Route path="/projects/:id" element={<ProjectDetailPage />} />
             <Route path="/projects/:id/edit" element={<ProjectFormPage />} />
+            <Route path="/scans/:id" element={<ScanDetailPage />} />
           </Route>
 
           {/* public */}

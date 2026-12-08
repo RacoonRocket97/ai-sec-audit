@@ -123,9 +123,9 @@ ai-sec-audit/
 │       ├── api/                     # client.js, auth.api.js, projects.api.js, scans.api.js,
 │       │                            # findings.api.js, admin.api.js
 │       ├── context/AuthContext.jsx
-│       ├── components/              # Navbar, ProtectedRoute, AdminRoute, Spinner, ErrorMessage,
+│       ├── components/              # Navbar, ProtectedRoute, GuestRoute, AdminRoute, Spinner, ErrorMessage,
 │       │                            # EmptyState, Toast, Pagination, FormField, SeverityBadge,
-│       │                            # StatusBadge, ConfirmDialog
+│       │                            # StatusBadge, ConfirmDialog, ScanUploadForm, ScanHistory, FindingItem
 │       ├── pages/                   # LoginPage, RegisterPage, ProjectsPage, ProjectFormPage,
 │       │                            # ProjectDetailPage, ScanDetailPage, AdminUsersPage,
 │       │                            # AdminScansPage, NotFoundPage
