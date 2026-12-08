@@ -27,3 +27,6 @@ Format: ID · decision · reasoning · alternatives rejected. New or changed dec
 | D21 | 2026-12-07 | Seed includes one completed scan with findings | Findings UI can be demonstrated even if Docker fails during defense | Empty DB |
 | D22 | 2026-12-07 | Delivery workflow: code delivered per stage as a zip + summary; small fixes inline; user runs, tests and commits | Avoids copy-paste errors across ~60 files; user still reviews and commits each stage → real incremental history | Pasting every file in chat |
 | D23 | 2026-12-07 | Solo project → work on `main` with one commit (or more) per stage; branch + PR optional | Brief requires branches/PRs only for teams | Mandatory PR flow |
+| D24 | 2026-12-07 | `GET /api/health` returns **503** `{status:"degraded", db:"down"}` when MySQL is unreachable (API.md updated) | Correct HTTP semantics; status page can still show which part is down | Always 200 |
+| D25 | 2026-12-07 | `config/database.js` and the Sequelize connection (`models/index.js`) created in **Stage 1** instead of Stage 2 | Health check needs a DB connection; models themselves still come in Stage 2 | — |
+| D26 | 2026-12-07 | Frontend gets a permanent `/status` page (API + DB status); `/` redirects to it until Stage 3 | Demonstrates frontend ↔ backend ↔ DB integration from the first stage | — |
