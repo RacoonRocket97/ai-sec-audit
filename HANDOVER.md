@@ -19,15 +19,15 @@ Read in this order:
 Then inspect the code: `git log --oneline`, `git status`, and the folders listed in ARCHITECTURE.md §3 that exist so far.
 
 ## 3. Current status
-- **Last completed (confirmed) stage:** Stage 7 (administration)
-- **Delivered, awaiting user test:** Stage 8 (Swagger, E2E, README, test results)
-- **Next action:** user runs backend tests + E2E on Windows. When confirmed → Stage 9 (defense pack: docs/DEFENSE.md with architecture explanation, code map and Q&A; 6–8 min presentation; demo script; Canvas upload checklist).
+- **Last completed (confirmed) stage:** Stage 0 (docs pushed to GitHub)
+- **Delivered, awaiting user test:** Stages 1–8 — full project delivered as one package with per-stage commits (2026-12-08). All 127 backend tests and 9 E2E tests pass in the development environment; real Docker scanning on the Windows PC not yet confirmed by the user.
+- **Next action:** user runs README §12 (setup) and §15 (tests), uploads the sample in the UI (expected: 27 findings). When confirmed → mark Stages 1–8 `[x]` and start Stage 9 (defense pack).
 - **Known issues:** none. Note: backend tests require MySQL running (`docker compose up -d`).
 - **Environment verified on dev PC (2026-12-07):** Docker Desktop works (`hello-world` OK), `returntocorp/semgrep` image pulled, Semgrep 1.187.0. Git, Node.js LTS, VS Code installed via winget.
 - **Deadline:** defense ≈ Wed 2026-12-09; Canvas upload one day before the exam.
 
 ## 4. Working rules (agreed with the student)
-- Deliver code **per stage**: complete files, exact relative paths, each marked **NEW** or **MODIFIED**. Large stages may be delivered as a zip; small fixes inline in chat.
+- Deliver code **per stage**: complete files, exact relative paths, each marked **NEW** or **MODIFIED**. Small fixes inline in chat. The student finds merging partial zips hard — prefer sending a **complete project folder** for bigger changes (D57).
 - After each stage give: PowerShell commands to run, expected output, manual UI checks, suggested commit message.
 - Never mark a task `[x]` until the student confirms it works. Use `[~]` for delivered-not-tested.
 - After every confirmed milestone, update `docs/PROGRESS.md` (checkboxes, current stage, change log) and section 3 of this file.

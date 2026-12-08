@@ -1,8 +1,8 @@
 # PROGRESS
 
-Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` tested and confirmed by user · `[-]` dropped (see DECISIONS.md)
+Legend: `[ ]` pending · `[~]` code delivered and verified by automated tests in the development environment, waiting for user test on Windows · `[x]` tested and confirmed by user · `[-]` dropped (see DECISIONS.md)
 
-**Current stage:** Stage 8 — docs, E2E, polish delivered, waiting for user test
+**Current stage:** Stages 1–8 complete and delivered as one package (2026-12-08); waiting for user to run the full test on Windows. Next: Stage 9 (defense).
 **Last updated:** 2026-12-07
 
 ## Stage 0 — Repository & documentation
@@ -11,55 +11,55 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 - [x] S0.3 First commit pushed
 
 ## Stage 1 — Scaffolding
-- [x] S1.1 docker-compose MySQL + init.sql + root .env.example
-- [x] S1.2 backend package.json, .env.example, config/env.js
-- [x] S1.3 app.js / server.js with middleware
-- [x] S1.4 ApiError, asyncHandler, notFound, errorHandler
-- [x] S1.5 GET /api/health
-- [x] S1.6 frontend skeleton (Vite, router, api client, Navbar, NotFound, styles)
+- [~] S1.1 docker-compose MySQL + init.sql + root .env.example
+- [~] S1.2 backend package.json, .env.example, config/env.js
+- [~] S1.3 app.js / server.js with middleware
+- [~] S1.4 ApiError, asyncHandler, notFound, errorHandler
+- [~] S1.5 GET /api/health
+- [~] S1.6 frontend skeleton (Vite, router, api client, Navbar, NotFound, styles)
 
 ## Stage 2 — Database layer
-- [x] S2.1 .sequelizerc (database config already created in Stage 1, D25)
-- [x] S2.2 models + associations
-- [x] S2.3 migrations (users, projects, scans, findings)
-- [x] S2.4 seeders (users, projects, scans+findings)
-- [x] S2.5 db scripts
-- [x] S2.6 model tests + test DB setup (D28)
+- [~] S2.1 .sequelizerc (database config already created in Stage 1, D25)
+- [~] S2.2 models + associations
+- [~] S2.3 migrations (users, projects, scans, findings)
+- [~] S2.4 seeders (users, projects, scans+findings)
+- [~] S2.5 db scripts
+- [~] S2.6 model tests + test DB setup (D28)
 
 ## Stage 3 — Authentication & roles
-- [x] S3.1 auth validators + validate middleware
-- [x] S3.2 auth service/controller/routes + rate limit
-- [x] S3.3 authenticate + requireRole middleware
-- [x] S3.4 frontend auth (context, pages, guards, navbar)
-- [x] S3.5 auth tests
+- [~] S3.1 auth validators + validate middleware
+- [~] S3.2 auth service/controller/routes + rate limit
+- [~] S3.3 authenticate + requireRole middleware
+- [~] S3.4 frontend auth (context, pages, guards, navbar)
+- [~] S3.5 auth tests
 
 ## Stage 4 — Projects CRUD
-- [x] S4.1 project validators + pagination util
-- [x] S4.2 project service/controller/routes
-- [x] S4.3 frontend projects pages
-- [x] S4.4 project + pagination tests
+- [~] S4.1 project validators + pagination util
+- [~] S4.2 project service/controller/routes
+- [~] S4.3 frontend projects pages
+- [~] S4.4 project + pagination tests
 
 ## Stage 5 — Scan engine
-- [x] S5.1 bandit Dockerfile + semgrep AI rules
-- [x] S5.2 upload middleware
-- [x] S5.3 safe zip extraction
-- [x] S5.4 docker runner
-- [x] S5.5 parsers + severity util
-- [x] S5.6 scan runner
-- [x] S5.7 scan service/controller/routes
-- [x] S5.8 sample generator (`npm run sample`, D42)
-- [x] S5.9 zip/parser/scan tests
+- [~] S5.1 bandit Dockerfile + semgrep AI rules
+- [~] S5.2 upload middleware
+- [~] S5.3 safe zip extraction
+- [~] S5.4 docker runner
+- [~] S5.5 parsers + severity util
+- [~] S5.6 scan runner
+- [~] S5.7 scan service/controller/routes
+- [~] S5.8 sample generator (`npm run sample`, D42)
+- [~] S5.9 zip/parser/scan tests
 
 ## Stage 6 — Scan & findings UI
-- [x] S6.1 upload + scans table
-- [x] S6.2 scan detail page (polling, filters, triage)
-- [x] S6.3 findings service + PATCH
-- [x] S6.4 findings tests
+- [~] S6.1 upload + scans table
+- [~] S6.2 scan detail page (polling, filters, triage)
+- [~] S6.3 findings service + PATCH
+- [~] S6.4 findings tests
 
 ## Stage 7 — Administration
-- [x] S7.1 admin backend
-- [x] S7.2 admin pages
-- [x] S7.3 admin tests
+- [~] S7.1 admin backend
+- [~] S7.2 admin pages
+- [~] S7.3 admin tests
 
 ## Stage 8 — Docs, E2E, polish
 - [~] S8.1 OpenAPI + Swagger UI
@@ -86,3 +86,4 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 | 2026-12-07 | Stage 5 confirmed by user ("next"; scan output on Windows Docker not pasted — real Docker run is re-checked in Stage 6 UI test). Stage 6 delivered: findings API (filters, search, severity sort, PATCH status), upload form, scan history, scan page with polling/summary/filters/triage; 90 tests; full UI flow + mobile (380px) checked in headless Chrome (D46–D49) |
 | 2026-12-07 | Stage 6 confirmed. Stage 7 delivered: admin API (stats, users list/patch/delete with self-protection, all scans), AdminUsersPage, AdminScansPage, AdminNav; 104 tests; admin flow + access denied for users + mobile checked in headless Chrome (D50–D52) |
 | 2026-12-07 | Stage 7 confirmed. Stage 8 delivered: OpenAPI spec + Swagger UI (21 operations, sync test), Playwright E2E (critical flow, access control, accessibility — 9 tests), contrast fix, coverage script (92.8 %), final README with all brief sections, docs/TEST_RESULTS.md; 127 backend tests (D53–D56) |
+| 2026-12-08 | Status corrected: user had only applied Stage 1 locally (copying stage zips was too slow). Whole project (Stages 0–8) delivered as one repository with one commit per stage. Stages 1–8 set back to `[~]` until the user confirms the full run (README §12 and §15) |
