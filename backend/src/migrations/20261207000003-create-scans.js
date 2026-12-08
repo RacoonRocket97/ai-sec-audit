@@ -3,7 +3,7 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
-    const counter = { type: Sequelize.INTEGER.UNSIGNED, allowNull: false, defaultValue: 0 };
+    const counter = () => ({ type: Sequelize.INTEGER.UNSIGNED, allowNull: false, defaultValue: 0 });
 
     await queryInterface.createTable(
       'scans',
@@ -23,12 +23,12 @@ module.exports = {
         },
         original_filename: { type: Sequelize.STRING(255), allowNull: false },
         file_size: { type: Sequelize.INTEGER.UNSIGNED, allowNull: false },
-        total_findings: counter,
-        critical_count: counter,
-        high_count: counter,
-        medium_count: counter,
-        low_count: counter,
-        info_count: counter,
+        total_findings: counter(),
+        critical_count: counter(),
+        high_count: counter(),
+        medium_count: counter(),
+        low_count: counter(),
+        info_count: counter(),
         error_message: { type: Sequelize.TEXT, allowNull: true },
         started_at: { type: Sequelize.DATE, allowNull: true },
         finished_at: { type: Sequelize.DATE, allowNull: true },

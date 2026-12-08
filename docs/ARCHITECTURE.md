@@ -108,8 +108,8 @@ ai-sec-audit/
 │   │   │       └── parsers/         # semgrep.parser.js, gitleaks.parser.js, bandit.parser.js
 │   │   ├── middleware/              # authenticate.js, requireRole.js, validate.js,
 │   │   │                            # upload.js, errorHandler.js, notFound.js
-│   │   ├── validators/              # auth.validators.js, project.validators.js, ...
-│   │   ├── utils/                   # ApiError.js, asyncHandler.js, pagination.js, severity.js
+│   │   ├── validators/              # common.validators.js, auth.validators.js, project.validators.js, ...
+│   │   ├── utils/                   # ApiError.js, asyncHandler.js, pagination.js, constants.js, severity.js
 │   │   └── docs/openapi.yaml
 │   ├── storage/                     # gitignored: uploads/, workspaces/
 │   └── tests/
@@ -127,7 +127,7 @@ ai-sec-audit/
 │       ├── pages/                   # LoginPage, RegisterPage, ProjectsPage, ProjectFormPage,
 │       │                            # ProjectDetailPage, ScanDetailPage, AdminUsersPage,
 │       │                            # AdminScansPage, NotFoundPage
-│       ├── hooks/useApi.js
+│       ├── hooks/useFlashMessage.js
 │       └── utils/validation.js, format.js
 └── e2e/
     ├── package.json  playwright.config.js

@@ -5,10 +5,12 @@ import GuestRoute from './components/GuestRoute.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
+import ProjectFormPage from './pages/ProjectFormPage.jsx';
+import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import StatusPage from './pages/StatusPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
-// All routes of the app. Project, scan and admin pages are added in Stages 4-7.
+// All routes of the app. Scan and admin pages are added in Stages 6-7.
 export default function App() {
   return (
     <>
@@ -25,6 +27,9 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/" element={<Navigate to="/projects" replace />} />
             <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/new" element={<ProjectFormPage />} />
+            <Route path="/projects/:id" element={<ProjectDetailPage />} />
+            <Route path="/projects/:id/edit" element={<ProjectFormPage />} />
           </Route>
 
           {/* public */}

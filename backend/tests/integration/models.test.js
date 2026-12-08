@@ -53,6 +53,19 @@ describe('Database models', () => {
     await expect(Project.create({ userId: user.id, name: 'Demo' })).rejects.toThrow();
   });
 
+  it('keeps each scan counter in its own column', async () => {
+    const { project } = await createChain();
+    const scan = await Scan.create({
+      projectId: project.id, originalFilename: 'b.zip', fileSize: 1,
+      totalFindings: 6, criticalCount: 1, highCount: 2, mediumCount: 3, lowCount: 0, infoCount: 0,
+    });
+    const reloaded = await Scan.findByPk(scan.id);
+    expect(reloaded.totalFindings).toBe(6);
+    expect(reloaded.criticalCount).toBe(1);
+    expect(reloaded.highCount).toBe(2);
+    expect(reloaded.mediumCount).toBe(3);
+  });
+
   it('rejects duplicate emails', async () => {
     await createChain();
     await expect(User.create({ name: 'X', email: 'model@test.local', passwordHash: 'x' })).rejects.toThrow();

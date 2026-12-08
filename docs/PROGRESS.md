@@ -2,7 +2,7 @@
 
 Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` tested and confirmed by user · `[-]` dropped (see DECISIONS.md)
 
-**Current stage:** Stage 3 — auth & roles delivered, waiting for user test
+**Current stage:** Stage 4 — projects CRUD delivered, waiting for user test
 **Last updated:** 2026-12-07
 
 ## Stage 0 — Repository & documentation
@@ -27,17 +27,17 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 - [x] S2.6 model tests + test DB setup (D28)
 
 ## Stage 3 — Authentication & roles
-- [~] S3.1 auth validators + validate middleware
-- [~] S3.2 auth service/controller/routes + rate limit
-- [~] S3.3 authenticate + requireRole middleware
-- [~] S3.4 frontend auth (context, pages, guards, navbar)
-- [~] S3.5 auth tests
+- [x] S3.1 auth validators + validate middleware
+- [x] S3.2 auth service/controller/routes + rate limit
+- [x] S3.3 authenticate + requireRole middleware
+- [x] S3.4 frontend auth (context, pages, guards, navbar)
+- [x] S3.5 auth tests
 
 ## Stage 4 — Projects CRUD
-- [ ] S4.1 project validators + pagination util
-- [ ] S4.2 project service/controller/routes
-- [ ] S4.3 frontend projects pages
-- [ ] S4.4 project + pagination tests
+- [~] S4.1 project validators + pagination util
+- [~] S4.2 project service/controller/routes
+- [~] S4.3 frontend projects pages
+- [~] S4.4 project + pagination tests
 
 ## Stage 5 — Scan engine
 - [ ] S5.1 bandit Dockerfile + semgrep AI rules
@@ -81,3 +81,4 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 | 2026-12-07 | Stage 0 confirmed (repo pushed). Stage 1 delivered: docker-compose MySQL, Express skeleton, health endpoint, React skeleton, 3 backend tests (D24–D26) |
 | 2026-12-07 | Stage 1 confirmed. Stage 2 delivered: 4 models, 4 migrations, 3 seeders, db scripts, model tests (9 tests total) (D27–D29) |
 | 2026-12-07 | Stage 2 confirmed. Stage 3 delivered: register/login/logout/me, JWT authenticate, requireRole, rate limit, React auth pages + guards; 25 backend tests; UI flow checked in headless Chrome (D30–D31) |
+| 2026-12-07 | Stage 3 confirmed. Stage 4 delivered: projects CRUD API (search/sort/pagination, ownership, scan summary), list/form/detail pages, Toast, ConfirmDialog, Pagination, EmptyState; fixed scan counter mapping bug (D32); 45 backend tests; UI flow + mobile checked in headless Chrome (D32–D37) |

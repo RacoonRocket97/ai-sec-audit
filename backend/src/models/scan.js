@@ -1,7 +1,8 @@
 const { SCAN_STATUSES } = require('../utils/constants');
 
 module.exports = (sequelize, DataTypes) => {
-  const counter = { type: DataTypes.INTEGER.UNSIGNED, allowNull: false, defaultValue: 0 };
+  // a NEW object per column: Sequelize mutates attribute definitions, so they must not be shared
+  const counter = () => ({ type: DataTypes.INTEGER.UNSIGNED, allowNull: false, defaultValue: 0 });
 
   const Scan = sequelize.define(
     'Scan',
@@ -12,12 +13,12 @@ module.exports = (sequelize, DataTypes) => {
       originalFilename: { type: DataTypes.STRING(255), allowNull: false },
       fileSize: { type: DataTypes.INTEGER.UNSIGNED, allowNull: false },
       // summary counters, written once when the scan finishes
-      totalFindings: counter,
-      criticalCount: counter,
-      highCount: counter,
-      mediumCount: counter,
-      lowCount: counter,
-      infoCount: counter,
+      totalFindings: counter(),
+      criticalCount: counter(),
+      highCount: counter(),
+      mediumCount: counter(),
+      lowCount: counter(),
+      infoCount: counter(),
       errorMessage: { type: DataTypes.TEXT, allowNull: true },
       startedAt: { type: DataTypes.DATE, allowNull: true },
       finishedAt: { type: DataTypes.DATE, allowNull: true },

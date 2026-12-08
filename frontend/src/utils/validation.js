@@ -36,6 +36,15 @@ export function validateRegister({ name, email, password, confirmPassword }) {
   return errors;
 }
 
+export function validateProject({ name, description }) {
+  const errors = {};
+  const trimmedName = name.trim();
+  if (!trimmedName) errors.name = 'Name is required';
+  else if (trimmedName.length < 3 || trimmedName.length > 100) errors.name = 'Name must be 3-100 characters';
+  if (description.trim().length > 1000) errors.description = 'Description must be at most 1000 characters';
+  return errors;
+}
+
 // Converts API validation details [{ field, message }] into { field: message }.
 export function fieldErrorsFromApi(err) {
   const errors = {};
