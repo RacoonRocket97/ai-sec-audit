@@ -156,6 +156,7 @@ Tasks
 Test
 ```powershell
 cd backend; npm test
+npm run db:reset
 cd ../e2e; npm install; npx playwright install chromium; npm test
 ```
 Done when: all tests pass; Swagger opens; README complete.

@@ -19,9 +19,9 @@ Read in this order:
 Then inspect the code: `git log --oneline`, `git status`, and the folders listed in ARCHITECTURE.md §3 that exist so far.
 
 ## 3. Current status
-- **Last completed (confirmed) stage:** Stage 6 (scan & findings UI)
-- **Delivered, awaiting user test:** Stage 7 (administration)
-- **Next action:** user tests Stage 7. When confirmed → Stage 8: OpenAPI spec + Swagger UI at /api/docs, Playwright E2E in /e2e, final README (all brief sections), docs/TEST_RESULTS.md. Then Stage 9 defense pack.
+- **Last completed (confirmed) stage:** Stage 7 (administration)
+- **Delivered, awaiting user test:** Stage 8 (Swagger, E2E, README, test results)
+- **Next action:** user runs backend tests + E2E on Windows. When confirmed → Stage 9 (defense pack: docs/DEFENSE.md with architecture explanation, code map and Q&A; 6–8 min presentation; demo script; Canvas upload checklist).
 - **Known issues:** none. Note: backend tests require MySQL running (`docker compose up -d`).
 - **Environment verified on dev PC (2026-12-07):** Docker Desktop works (`hello-world` OK), `returntocorp/semgrep` image pulled, Semgrep 1.187.0. Git, Node.js LTS, VS Code installed via winget.
 - **Deadline:** defense ≈ Wed 2026-12-09; Canvas upload one day before the exam.
@@ -37,7 +37,7 @@ Then inspect the code: `git log --oneline`, `git status`, and the folders listed
 - Commands must be Windows PowerShell compatible (use `;` not `&&` in older PowerShell, `curl.exe` or browser for HTTP checks).
 
 ## 5. How to verify the project quickly
-(Valid from Stage 1+; see README for final commands.)
+(Full commands: README sections 12 and 15.)
 ```powershell
 docker compose up -d
 cd backend; npm install; npm run db:reset; npm run dev

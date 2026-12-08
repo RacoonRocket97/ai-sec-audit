@@ -1,0 +1,549 @@
+openapi: 3.0.3
+info:
+  title: AISec Audit API
+  version: 1.0.0
+  description: |
+    REST API of AISec Audit - a security audit platform for AI/LLM applications.
+    Upload a project's source code (.zip); open-source static scanners (Semgrep with a custom
+    AI ruleset, Gitleaks, Bandit) run in isolated Docker containers and the normalized findings
+    are stored and served here.
+
+    **Authentication:** call `POST /auth/login`, copy `data.token`, click **Authorize** and paste it.
+
+    **Envelope:** success `{ data, meta? }`; error `{ error: { code, message, details? } }`.
+servers:
+  - url: http://localhost:4000/api
+    description: Local
+tags:
+  - name: Health
+  - name: Auth
+  - name: Projects
+  - name: Scans
+  - name: Findings
+  - name: Admin
+    description: Requires role `admin`
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+    ProjectId:
+      name: projectId
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+    ScanId:
+      name: scanId
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 50, default: 10 }
+    Order:
+      name: order
+      in: query
+      schema: { type: string, enum: [asc, desc], default: desc }
+    Search:
+      name: search
+      in: query
+      schema: { type: string, maxLength: 100 }
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string, example: VALIDATION_ERROR }
+            message: { type: string, example: Validation failed }
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: { type: string, example: email }
+                  message: { type: string, example: Email must be valid }
+    Meta:
+      type: object
+      properties:
+        page: { type: integer, example: 1 }
+        limit: { type: integer, example: 10 }
+        total: { type: integer, example: 42 }
+        totalPages: { type: integer, example: 5 }
+    User:
+      type: object
+      properties:
+        id: { type: integer, example: 2 }
+        name: { type: string, example: Test User }
+        email: { type: string, example: user@aisec.local }
+        role: { type: string, enum: [user, admin] }
+        isActive: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    AuthResult:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            user: { $ref: '#/components/schemas/User' }
+            token: { type: string, example: eyJhbGciOiJIUzI1NiIs... }
+    ProjectInput:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 3, maxLength: 100, example: Chatbot API }
+        description: { type: string, maxLength: 1000, nullable: true, example: FastAPI + OpenAI bot }
+    Project:
+      type: object
+      properties:
+        id: { type: integer }
+        userId: { type: integer }
+        name: { type: string }
+        description: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        scanCount: { type: integer }
+        lastScan:
+          nullable: true
+          type: object
+          properties:
+            id: { type: integer }
+            status: { type: string, enum: [queued, running, completed, failed] }
+            totalFindings: { type: integer }
+            createdAt: { type: string, format: date-time }
+    Scan:
+      type: object
+      properties:
+        id: { type: integer }
+        projectId: { type: integer }
+        status: { type: string, enum: [queued, running, completed, failed] }
+        originalFilename: { type: string, example: app.zip }
+        fileSize: { type: integer, example: 48213 }
+        totalFindings: { type: integer }
+        criticalCount: { type: integer }
+        highCount: { type: integer }
+        mediumCount: { type: integer }
+        lowCount: { type: integer }
+        infoCount: { type: integer }
+        errorMessage: { type: string, nullable: true }
+        startedAt: { type: string, format: date-time, nullable: true }
+        finishedAt: { type: string, format: date-time, nullable: true }
+        createdAt: { type: string, format: date-time }
+        project:
+          type: object
+          description: Included in GET /scans/{id}
+          properties:
+            id: { type: integer }
+            name: { type: string }
+    Finding:
+      type: object
+      properties:
+        id: { type: integer }
+        scanId: { type: integer }
+        tool: { type: string, enum: [semgrep, gitleaks, bandit] }
+        ruleCode: { type: string, example: AI003 }
+        title: { type: string, example: LLM output is executed as Python code (eval/exec) }
+        severity: { type: string, enum: [critical, high, medium, low, info] }
+        category:
+          type: string
+          enum: [secrets, prompt_injection, unsafe_code_exec, unsafe_deserialization, supply_chain, insecure_config, other]
+        filePath: { type: string, example: app/agent.py }
+        line: { type: integer, nullable: true, example: 15 }
+        snippet: { type: string, nullable: true, example: result = eval(code) }
+        recommendation: { type: string, nullable: true }
+        status: { type: string, enum: [open, resolved, false_positive] }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+  responses:
+    BadRequest:
+      description: Validation error or malformed request
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Unauthorized:
+      description: Missing, invalid or expired token
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Forbidden:
+      description: Role not allowed
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotFound:
+      description: Not found (or belongs to another user)
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Conflict:
+      description: Conflict (duplicate, scan in progress, self-modification)
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NoContent:
+      description: Done, no body
+
+security:
+  - bearerAuth: []
+
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: API and database status
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              example: { data: { status: ok, db: up } }
+        '503':
+          description: Database unreachable
+          content:
+            application/json:
+              example: { data: { status: degraded, db: down } }
+
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Create an account (role is always "user")
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string, minLength: 2, maxLength: 100, example: Aigerim }
+                email: { type: string, format: email, example: aigerim@example.com }
+                password: { type: string, minLength: 8, maxLength: 72, description: 'at least one letter and one digit', example: secret123 }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/AuthResult' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { description: Too many failed attempts }
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Log in and receive a JWT
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, example: user@aisec.local }
+                password: { type: string, example: User1234! }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AuthResult' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { description: Invalid email or password }
+        '403': { description: Account disabled (ACCOUNT_DISABLED) }
+        '429': { description: Too many failed attempts }
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Log out (stateless JWT - client deletes the token)
+      responses:
+        '204': { $ref: '#/components/responses/NoContent' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Current user
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/User' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /projects:
+    get:
+      tags: [Projects]
+      summary: List my projects
+      parameters:
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+        - { name: sort, in: query, schema: { type: string, enum: [createdAt, name, updatedAt], default: createdAt } }
+        - $ref: '#/components/parameters/Order'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Project' } }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Projects]
+      summary: Create a project
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProjectInput' } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Project' } } } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /projects/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Projects]
+      summary: Get one of my projects
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Project' } } } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Projects]
+      summary: Update a project
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProjectInput' } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Project' } } } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Projects]
+      summary: Delete a project (with its scans and findings)
+      responses:
+        '204': { $ref: '#/components/responses/NoContent' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: A scan is running (SCAN_IN_PROGRESS) }
+
+  /projects/{projectId}/scans:
+    parameters: [{ $ref: '#/components/parameters/ProjectId' }]
+    post:
+      tags: [Scans]
+      summary: Upload a .zip and start a scan (asynchronous)
+      description: Returns 202 with status "queued". Poll GET /scans/{id} until completed or failed.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [archive]
+              properties:
+                archive: { type: string, format: binary, description: '.zip, max 20 MB' }
+      responses:
+        '202': { description: Accepted, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Scan' } } } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: A scan is already in progress (SCAN_IN_PROGRESS) }
+        '413': { description: File larger than 20 MB }
+        '415': { description: Not a valid .zip archive }
+    get:
+      tags: [Scans]
+      summary: Scan history of a project
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+        - { name: status, in: query, schema: { type: string, enum: [queued, running, completed, failed] } }
+        - { name: sort, in: query, schema: { type: string, enum: [createdAt, totalFindings], default: createdAt } }
+        - $ref: '#/components/parameters/Order'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Scan' } }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /scans/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Scans]
+      summary: Scan status and summary
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Scan' } } } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [Scans]
+      summary: Delete a scan and its findings
+      responses:
+        '204': { $ref: '#/components/responses/NoContent' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: Scan is running (SCAN_IN_PROGRESS) }
+
+  /scans/{scanId}/findings:
+    parameters: [{ $ref: '#/components/parameters/ScanId' }]
+    get:
+      tags: [Findings]
+      summary: Findings of a scan (filter, search, sort, paginate)
+      parameters:
+        - { name: severity, in: query, schema: { type: string, enum: [critical, high, medium, low, info] } }
+        - { name: tool, in: query, schema: { type: string, enum: [semgrep, gitleaks, bandit] } }
+        - { name: category, in: query, schema: { type: string, enum: [secrets, prompt_injection, unsafe_code_exec, unsafe_deserialization, supply_chain, insecure_config, other] } }
+        - { name: status, in: query, schema: { type: string, enum: [open, resolved, false_positive] } }
+        - { $ref: '#/components/parameters/Search' }
+        - { name: sort, in: query, schema: { type: string, enum: [severity, filePath, tool, createdAt], default: severity } }
+        - { name: order, in: query, description: 'for severity: desc = most severe first', schema: { type: string, enum: [asc, desc], default: desc } }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Finding' } }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /findings/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    patch:
+      tags: [Findings]
+      summary: Change triage status of a finding
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [open, resolved, false_positive] }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Finding' } } } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /admin/stats:
+    get:
+      tags: [Admin]
+      summary: System statistics
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              example:
+                data:
+                  users: 3
+                  activeUsers: 2
+                  projects: 4
+                  scans: 2
+                  scansByStatus: { queued: 0, running: 0, completed: 1, failed: 1 }
+                  findingsBySeverity: { critical: 3, high: 6, medium: 2, low: 2, info: 0 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /admin/users:
+    get:
+      tags: [Admin]
+      summary: List users
+      parameters:
+        - $ref: '#/components/parameters/Search'
+        - { name: role, in: query, schema: { type: string, enum: [user, admin] } }
+        - { name: isActive, in: query, schema: { type: string, enum: ['true', 'false'] } }
+        - { name: sort, in: query, schema: { type: string, enum: [createdAt, name, email], default: createdAt } }
+        - $ref: '#/components/parameters/Order'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: OK (each user also has projectCount)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/User' } }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /admin/users/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    patch:
+      tags: [Admin]
+      summary: Change role and/or active status (not your own account)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role: { type: string, enum: [user, admin] }
+                isActive: { type: boolean }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/User' } } } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Admin]
+      summary: Delete a user with all their data (not your own account)
+      responses:
+        '204': { $ref: '#/components/responses/NoContent' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /admin/scans:
+    get:
+      tags: [Admin]
+      summary: All scans with project and owner
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [queued, running, completed, failed] } }
+        - $ref: '#/components/parameters/Order'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }

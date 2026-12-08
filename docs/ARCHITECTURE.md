@@ -112,7 +112,7 @@ ai-sec-audit/
 │   │   │                            # upload.js, errorHandler.js, notFound.js
 │   │   ├── validators/              # common.validators.js, auth.validators.js, project.validators.js, ...
 │   │   ├── utils/                   # ApiError.js, asyncHandler.js, pagination.js, constants.js, severity.js, redact.js
-│   │   └── docs/openapi.yaml
+│   │   └── docs/openapi.yaml, swagger.js   # Swagger UI at /api/docs
 │   ├── storage/                     # gitignored: uploads/, workspaces/
 │   └── tests/
 │       ├── unit/  integration/  fixtures/  helpers/
@@ -132,8 +132,8 @@ ai-sec-audit/
 │       ├── hooks/useFlashMessage.js
 │       └── utils/validation.js, format.js
 └── e2e/
-    ├── package.json  playwright.config.js
-    └── tests/critical-flow.spec.js
+    ├── package.json  playwright.config.js  global-setup.js
+    └── tests/                        # critical-flow, access-control, accessibility (axe) specs
 ```
 
 ## 4. Layer responsibilities (backend)

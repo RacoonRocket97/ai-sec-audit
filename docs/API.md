@@ -1,7 +1,7 @@
 # API
 
 Base URL (local): `http://localhost:4000/api` · Format: JSON (UTF-8) · Auth: `Authorization: Bearer <JWT>`
-Interactive docs (after Stage 8): `http://localhost:4000/api/docs` (Swagger UI, source `backend/src/docs/openapi.yaml`).
+Interactive docs: `http://localhost:4000/api/docs` (Swagger UI, source `backend/src/docs/openapi.yaml`).
 
 ## 1. Conventions
 

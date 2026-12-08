@@ -219,7 +219,8 @@ button.summary-card:hover { background: #f8fafc; }
 .finding-status { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; font-size: 0.9rem; }
 .finding-status label { font-weight: 600; }
 .finding-status select { font: inherit; padding: 0.25rem 0.4rem; border: 1px solid #d1d5db; border-radius: 6px; }
-.finding-resolved, .finding-false_positive { opacity: 0.7; }
+/* triaged findings: dashed border instead of opacity (keeps text contrast WCAG AA) */
+.finding-resolved, .finding-false_positive { background: #f8fafc; border-style: dashed; }
 
 /* ===== Admin ===== */
 .admin-nav { display: flex; gap: 0.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; flex-wrap: wrap; }

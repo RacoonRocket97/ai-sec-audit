@@ -9,6 +9,7 @@ const env = require('./config/env');
 const routes = require('./routes');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
+const { mountDocs } = require('./docs/swagger');
 
 function createApp() {
   const app = express();
@@ -18,6 +19,7 @@ function createApp() {
   app.use(express.json({ limit: '100kb' }));
   if (!env.isTest) app.use(morgan('dev')); // request log in the terminal
 
+  mountDocs(app); // Swagger UI at /api/docs
   app.use('/api', routes);
 
   app.use(notFound);

@@ -13,7 +13,8 @@
     "db:seed": "sequelize-cli db:seed:all",
     "db:reset": "sequelize-cli db:migrate:undo:all && sequelize-cli db:migrate && sequelize-cli db:seed:all",
     "db:migrate:test": "sequelize-cli db:migrate:undo:all --env test && sequelize-cli db:migrate --env test",
-    "sample": "node scripts/generate-sample.js"
+    "sample": "node scripts/generate-sample.js",
+    "test:coverage": "jest --runInBand --coverage"
   },
   "dependencies": {
     "adm-zip": "^0.5.18",
@@ -28,7 +29,9 @@
     "morgan": "^1.10.0",
     "multer": "^2.5.0",
     "mysql2": "^3.11.5",
-    "sequelize": "^6.37.5"
+    "sequelize": "^6.37.5",
+    "swagger-ui-express": "^5.0.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "jest": "^29.7.0",

@@ -4,4 +4,6 @@ module.exports = {
   testMatch: ['<rootDir>/tests/**/*.test.js'],
   globalSetup: '<rootDir>/tests/helpers/globalSetup.js',
   clearMocks: true,
+  // coverage report (npm run test:coverage); migrations/seeders/server start-up excluded
+  collectCoverageFrom: ['src/**/*.js', '!src/migrations/**', '!src/seeders/**', '!src/server.js'],
 };

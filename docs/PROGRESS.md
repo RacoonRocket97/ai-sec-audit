@@ -2,7 +2,7 @@
 
 Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` tested and confirmed by user · `[-]` dropped (see DECISIONS.md)
 
-**Current stage:** Stage 7 — administration delivered, waiting for user test
+**Current stage:** Stage 8 — docs, E2E, polish delivered, waiting for user test
 **Last updated:** 2026-12-07
 
 ## Stage 0 — Repository & documentation
@@ -57,16 +57,16 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 - [x] S6.4 findings tests
 
 ## Stage 7 — Administration
-- [~] S7.1 admin backend
-- [~] S7.2 admin pages
-- [~] S7.3 admin tests
+- [x] S7.1 admin backend
+- [x] S7.2 admin pages
+- [x] S7.3 admin tests
 
 ## Stage 8 — Docs, E2E, polish
-- [ ] S8.1 OpenAPI + Swagger UI
-- [ ] S8.2 Playwright E2E
-- [ ] S8.3 accessibility/responsive pass
-- [ ] S8.4 final README
-- [ ] S8.5 test results summary
+- [~] S8.1 OpenAPI + Swagger UI
+- [~] S8.2 Playwright E2E
+- [~] S8.3 accessibility/responsive pass (automated axe test, D55)
+- [~] S8.4 final README
+- [~] S8.5 test results summary
 
 ## Stage 9 — Defense
 - [ ] S9.1 DEFENSE.md
@@ -85,3 +85,4 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 | 2026-12-07 | Stage 4 confirmed. Stage 5 delivered: upload middleware, safe zip extraction, docker runner, 3 parsers, 8 AI Semgrep rules, Bandit Dockerfile, scan runner (queue, partial failure, cleanup, restart recovery), redaction, scan API; 80 tests. Verified end-to-end with native scanners: sample → 27 findings, no secrets stored (D38–D45) |
 | 2026-12-07 | Stage 5 confirmed by user ("next"; scan output on Windows Docker not pasted — real Docker run is re-checked in Stage 6 UI test). Stage 6 delivered: findings API (filters, search, severity sort, PATCH status), upload form, scan history, scan page with polling/summary/filters/triage; 90 tests; full UI flow + mobile (380px) checked in headless Chrome (D46–D49) |
 | 2026-12-07 | Stage 6 confirmed. Stage 7 delivered: admin API (stats, users list/patch/delete with self-protection, all scans), AdminUsersPage, AdminScansPage, AdminNav; 104 tests; admin flow + access denied for users + mobile checked in headless Chrome (D50–D52) |
+| 2026-12-07 | Stage 7 confirmed. Stage 8 delivered: OpenAPI spec + Swagger UI (21 operations, sync test), Playwright E2E (critical flow, access control, accessibility — 9 tests), contrast fix, coverage script (92.8 %), final README with all brief sections, docs/TEST_RESULTS.md; 127 backend tests (D53–D56) |
