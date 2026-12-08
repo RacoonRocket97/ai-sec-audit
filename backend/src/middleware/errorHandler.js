@@ -1,5 +1,6 @@
 // Central error handler: the ONLY place that turns errors into HTTP responses.
 // Known errors -> their status + code. Unknown errors -> generic 500 (details only in server log).
+const { UniqueConstraintError } = require('sequelize');
 const ApiError = require('../utils/ApiError');
 const env = require('../config/env');
 
@@ -21,6 +22,11 @@ module.exports = (err, req, res, next) => {
   }
   if (err.type === 'entity.too.large') {
     return send(res, 413, 'PAYLOAD_TOO_LARGE', 'Request body is too large');
+  }
+
+  // DB unique index violated (e.g. two requests creating the same email at the same time)
+  if (err instanceof UniqueConstraintError) {
+    return send(res, 409, 'CONFLICT', 'Resource already exists');
   }
 
   if (!env.isTest) console.error(err);

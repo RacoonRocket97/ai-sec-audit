@@ -115,3 +115,7 @@ th { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-
   .nav.open { display: flex; }
   h1 { font-size: 1.35rem; }
 }
+
+/* ===== Auth pages ===== */
+.auth-page { max-width: 480px; margin: 1rem auto; }
+.auth-page .form { max-width: none; }

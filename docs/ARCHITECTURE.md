@@ -236,7 +236,7 @@ Only `.env.example` files are committed.
 |---|---|
 | Password theft | bcrypt hashes; `password_hash` never returned by API (model `toJSON` strips it) |
 | Unauthorized access | JWT on all private routes; ownership enforced in services (404 for others' resources); `requireRole('admin')` |
-| Brute force | `express-rate-limit` on `/auth/login` + `/auth/register` (10 req / 15 min / IP) |
+| Brute force | `express-rate-limit` on `/auth/login` + `/auth/register` (10 failed attempts / 15 min / IP) |
 | SQL injection | Sequelize only; sort fields whitelisted |
 | XSS | React escapes output; snippets rendered as text in `<pre>`; never `dangerouslySetInnerHTML` |
 | Malicious upload | `.zip` extension + `PK\x03\x04` magic bytes, size limit, random server filename |

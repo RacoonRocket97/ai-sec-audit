@@ -19,9 +19,9 @@ Read in this order:
 Then inspect the code: `git log --oneline`, `git status`, and the folders listed in ARCHITECTURE.md §3 that exist so far.
 
 ## 3. Current status
-- **Last completed (confirmed) stage:** Stage 1 (scaffolding)
-- **Delivered, awaiting user test:** Stage 2 (models, migrations, seeders, model tests)
-- **Next action:** user runs Stage 2 checks. When confirmed → Stage 3 (auth & roles).
+- **Last completed (confirmed) stage:** Stage 2 (database layer)
+- **Delivered, awaiting user test:** Stage 3 (auth & roles)
+- **Next action:** user runs Stage 3 checks. When confirmed → Stage 4 (projects CRUD; replace placeholder `frontend/src/pages/ProjectsPage.jsx`).
 - **Known issues:** none. Note: backend tests require MySQL running (`docker compose up -d`).
 - **Environment verified on dev PC (2026-12-07):** Docker Desktop works (`hello-world` OK), `returntocorp/semgrep` image pulled, Semgrep 1.187.0. Git, Node.js LTS, VS Code installed via winget.
 - **Deadline:** defense ≈ Wed 2026-12-09; Canvas upload one day before the exam.
