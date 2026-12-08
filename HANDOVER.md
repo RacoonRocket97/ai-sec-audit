@@ -19,9 +19,9 @@ Read in this order:
 Then inspect the code: `git log --oneline`, `git status`, and the folders listed in ARCHITECTURE.md §3 that exist so far.
 
 ## 3. Current status
-- **Last completed (confirmed) stage:** Stage 5 (scan engine)
-- **Delivered, awaiting user test:** Stage 6 (scan & findings UI). Uploading the sample in the UI on Windows must finish "Completed, 27 findings" — this is also the first confirmed real-Docker run.
-- **Next action:** user tests Stage 6. When confirmed → Stage 7 (admin: stats, users list/patch/delete with self-protection, all scans; AdminUsersPage, AdminScansPage; `AdminRoute` already exists, Navbar already links to /admin/users).
+- **Last completed (confirmed) stage:** Stage 6 (scan & findings UI)
+- **Delivered, awaiting user test:** Stage 7 (administration)
+- **Next action:** user tests Stage 7. When confirmed → Stage 8: OpenAPI spec + Swagger UI at /api/docs, Playwright E2E in /e2e, final README (all brief sections), docs/TEST_RESULTS.md. Then Stage 9 defense pack.
 - **Known issues:** none. Note: backend tests require MySQL running (`docker compose up -d`).
 - **Environment verified on dev PC (2026-12-07):** Docker Desktop works (`hello-world` OK), `returntocorp/semgrep` image pulled, Semgrep 1.187.0. Git, Node.js LTS, VS Code installed via winget.
 - **Deadline:** defense ≈ Wed 2026-12-09; Canvas upload one day before the exam.

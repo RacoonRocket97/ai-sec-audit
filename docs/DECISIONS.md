@@ -53,3 +53,6 @@ Format: ID · decision · reasoning · alternatives rejected. New or changed dec
 | D47 | 2026-12-07 | Scan page: findings filters/search/sort/page kept in URL; severity summary cards double as a severity filter (`aria-pressed`) | Same reasoning as D33; quick triage | — |
 | D48 | 2026-12-07 | After upload the user is sent to the scan page, which polls `GET /scans/:id` every 3 s only while `queued`/`running` | Shows live progress; polling stops automatically | Staying on project page |
 | D49 | 2026-12-07 | Finding enum lists mirrored in `frontend/src/api/findings.api.js` (must match `backend/src/utils/constants.js`) | Frontend needs them for filter dropdowns; no extra endpoint | `/api/meta` endpoint |
+| D50 | 2026-12-07 | Admin cannot change role/status of, or delete, **their own** account (409) | Guarantees at least one admin always remains; prevents accidental lock-out | "Last admin" counting logic |
+| D51 | 2026-12-07 | Admin scans page is a **read-only overview** (no link into other users' findings); `/scans/:id` stays owner-only | Brief requires managing users or content; keeps the ownership rule (D11) simple and consistent | Admin bypass in every service |
+| D52 | 2026-12-07 | After every admin action the users list is reloaded from the server | Brief §5.5: UI shows current server state after CRUD | Optimistic local update |

@@ -2,7 +2,7 @@
 
 Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` tested and confirmed by user · `[-]` dropped (see DECISIONS.md)
 
-**Current stage:** Stage 6 — scan & findings UI delivered, waiting for user test
+**Current stage:** Stage 7 — administration delivered, waiting for user test
 **Last updated:** 2026-12-07
 
 ## Stage 0 — Repository & documentation
@@ -51,15 +51,15 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 - [x] S5.9 zip/parser/scan tests
 
 ## Stage 6 — Scan & findings UI
-- [~] S6.1 upload + scans table
-- [~] S6.2 scan detail page (polling, filters, triage)
-- [~] S6.3 findings service + PATCH
-- [~] S6.4 findings tests
+- [x] S6.1 upload + scans table
+- [x] S6.2 scan detail page (polling, filters, triage)
+- [x] S6.3 findings service + PATCH
+- [x] S6.4 findings tests
 
 ## Stage 7 — Administration
-- [ ] S7.1 admin backend
-- [ ] S7.2 admin pages
-- [ ] S7.3 admin tests
+- [~] S7.1 admin backend
+- [~] S7.2 admin pages
+- [~] S7.3 admin tests
 
 ## Stage 8 — Docs, E2E, polish
 - [ ] S8.1 OpenAPI + Swagger UI
@@ -84,3 +84,4 @@ Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` te
 | 2026-12-07 | Stage 3 confirmed. Stage 4 delivered: projects CRUD API (search/sort/pagination, ownership, scan summary), list/form/detail pages, Toast, ConfirmDialog, Pagination, EmptyState; fixed scan counter mapping bug (D32); 45 backend tests; UI flow + mobile checked in headless Chrome (D32–D37) |
 | 2026-12-07 | Stage 4 confirmed. Stage 5 delivered: upload middleware, safe zip extraction, docker runner, 3 parsers, 8 AI Semgrep rules, Bandit Dockerfile, scan runner (queue, partial failure, cleanup, restart recovery), redaction, scan API; 80 tests. Verified end-to-end with native scanners: sample → 27 findings, no secrets stored (D38–D45) |
 | 2026-12-07 | Stage 5 confirmed by user ("next"; scan output on Windows Docker not pasted — real Docker run is re-checked in Stage 6 UI test). Stage 6 delivered: findings API (filters, search, severity sort, PATCH status), upload form, scan history, scan page with polling/summary/filters/triage; 90 tests; full UI flow + mobile (380px) checked in headless Chrome (D46–D49) |
+| 2026-12-07 | Stage 6 confirmed. Stage 7 delivered: admin API (stats, users list/patch/delete with self-protection, all scans), AdminUsersPage, AdminScansPage, AdminNav; 104 tests; admin flow + access denied for users + mobile checked in headless Chrome (D50–D52) |

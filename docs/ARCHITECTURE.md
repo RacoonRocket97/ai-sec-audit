@@ -125,7 +125,7 @@ ai-sec-audit/
 │       ├── context/AuthContext.jsx
 │       ├── components/              # Navbar, ProtectedRoute, GuestRoute, AdminRoute, Spinner, ErrorMessage,
 │       │                            # EmptyState, Toast, Pagination, FormField, SeverityBadge,
-│       │                            # StatusBadge, ConfirmDialog, ScanUploadForm, ScanHistory, FindingItem
+│       │                            # StatusBadge, ConfirmDialog, ScanUploadForm, ScanHistory, FindingItem, AdminNav
 │       ├── pages/                   # LoginPage, RegisterPage, ProjectsPage, ProjectFormPage,
 │       │                            # ProjectDetailPage, ScanDetailPage, AdminUsersPage,
 │       │                            # AdminScansPage, NotFoundPage

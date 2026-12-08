@@ -5,6 +5,7 @@ const authRoutes = require('./auth.routes');
 const projectRoutes = require('./project.routes');
 const { projectScansRouter, scansRouter } = require('./scan.routes');
 const { scanFindingsRouter, findingsRouter } = require('./finding.routes');
+const adminRoutes = require('./admin.routes');
 
 const router = Router();
 
@@ -15,6 +16,6 @@ router.use('/projects', projectRoutes);
 router.use('/scans/:scanId/findings', scanFindingsRouter); // before /scans
 router.use('/scans', scansRouter);
 router.use('/findings', findingsRouter);
-// Stage 7: admin
+router.use('/admin', adminRoutes);
 
 module.exports = router;

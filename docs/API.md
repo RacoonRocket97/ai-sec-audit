@@ -150,7 +150,7 @@ Sorting by `severity` uses order critical > high > medium > low > info.
 | GET | `/admin/users` | `search` (name/email), `role`, `isActive`, `page`, `limit`, `sort` ∈ {`createdAt`,`name`,`email`}, `order` | `200 { data: (User & {projectCount})[], meta }` | 400, 401, 403 |
 | PATCH | `/admin/users/:id` | `{ role?, isActive? }` (at least one) | `200 { data: User }` | 400, 401, 403, 404, 409 (admin cannot change own role/status) |
 | DELETE | `/admin/users/:id` | — | `204` | 401, 403, 404, 409 (cannot delete self) |
-| GET | `/admin/scans` | `status`, `page`, `limit`, `order` | `200 { data: (Scan & { project: {id,name}, owner: {id,email} })[], meta }` | 400, 401, 403 |
+| GET | `/admin/scans` | `status`, `page`, `limit`, `order` | `200 { data: (Scan & { project: {id,name}, owner: {id,name,email} })[], meta }` | 400, 401, 403 |
 
 ## 3. Frontend routes (for reference)
 
@@ -165,4 +165,5 @@ Sorting by `severity` uses order critical > high > medium > low > info.
 | `/scans/:id` | ScanDetailPage (summary, findings filters/table) | U |
 | `/admin/users` | AdminUsersPage | A |
 | `/admin/scans` | AdminScansPage (+ stats) | A |
+| `/admin` | → `/admin/users` | A |
 | `*` | NotFoundPage | all |

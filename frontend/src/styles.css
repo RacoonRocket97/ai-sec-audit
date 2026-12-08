@@ -220,3 +220,9 @@ button.summary-card:hover { background: #f8fafc; }
 .finding-status label { font-weight: 600; }
 .finding-status select { font: inherit; padding: 0.25rem 0.4rem; border: 1px solid #d1d5db; border-radius: 6px; }
 .finding-resolved, .finding-false_positive { opacity: 0.7; }
+
+/* ===== Admin ===== */
+.admin-nav { display: flex; gap: 0.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; flex-wrap: wrap; }
+.admin-nav a { padding: 0.5rem 0.9rem; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; }
+.admin-nav a.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+td select { font: inherit; padding: 0.25rem 0.4rem; border: 1px solid #d1d5db; border-radius: 6px; }
