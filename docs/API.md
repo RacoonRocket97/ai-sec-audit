@@ -43,6 +43,7 @@ Error (every error, from central `errorHandler`):
 | 404 | `NOT_FOUND` | Unknown route, or resource does not exist **or belongs to another user** |
 | 409 | `CONFLICT` | Email taken, duplicate project name, admin self-modification |
 | 409 | `SCAN_IN_PROGRESS` | New scan while one is queued/running for the project; deleting a running scan |
+| 503 | — | `/health` when the database is unreachable |
 | 413 | `PAYLOAD_TOO_LARGE` | Upload > 20 MB |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | Not a valid .zip |
 | 429 | `TOO_MANY_REQUESTS` | Rate limit on auth endpoints |
@@ -88,7 +89,7 @@ Legend — Auth: `—` public, `U` any logged-in active user, `A` admin only. Ow
 
 | Method | Path | Auth | Response |
 |---|---|---|---|
-| GET | `/health` | — | `200 { "data": { "status": "ok", "db": "up" } }` |
+| GET | `/health` | — | `200 { "data": { "status": "ok", "db": "up" } }` · DB unreachable → `503 { "data": { "status": "degraded", "db": "down" } }` |
 
 ### 2.2 Auth
 
