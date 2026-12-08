@@ -1,0 +1,79 @@
+# PROGRESS
+
+Legend: `[ ]` pending · `[~]` code delivered, waiting for user test · `[x]` tested and confirmed by user · `[-]` dropped (see DECISIONS.md)
+
+**Current stage:** Stage 0 — documentation delivered, waiting for first commit
+**Last updated:** 2026-12-07
+
+## Stage 0 — Repository & documentation
+- [~] S0.1 Docs, README, HANDOVER, .gitignore created
+- [ ] S0.2 GitHub repo created, instructor invited
+- [ ] S0.3 First commit pushed
+
+## Stage 1 — Scaffolding
+- [ ] S1.1 docker-compose MySQL + init.sql + root .env.example
+- [ ] S1.2 backend package.json, .env.example, config/env.js
+- [ ] S1.3 app.js / server.js with middleware
+- [ ] S1.4 ApiError, asyncHandler, notFound, errorHandler
+- [ ] S1.5 GET /api/health
+- [ ] S1.6 frontend skeleton (Vite, router, api client, Navbar, NotFound, styles)
+
+## Stage 2 — Database layer
+- [ ] S2.1 .sequelizerc + database config
+- [ ] S2.2 models + associations
+- [ ] S2.3 migrations (users, projects, scans, findings)
+- [ ] S2.4 seeders (users, projects, scans+findings)
+- [ ] S2.5 db scripts
+
+## Stage 3 — Authentication & roles
+- [ ] S3.1 auth validators + validate middleware
+- [ ] S3.2 auth service/controller/routes + rate limit
+- [ ] S3.3 authenticate + requireRole middleware
+- [ ] S3.4 frontend auth (context, pages, guards, navbar)
+- [ ] S3.5 auth tests
+
+## Stage 4 — Projects CRUD
+- [ ] S4.1 project validators + pagination util
+- [ ] S4.2 project service/controller/routes
+- [ ] S4.3 frontend projects pages
+- [ ] S4.4 project + pagination tests
+
+## Stage 5 — Scan engine
+- [ ] S5.1 bandit Dockerfile + semgrep AI rules
+- [ ] S5.2 upload middleware
+- [ ] S5.3 safe zip extraction
+- [ ] S5.4 docker runner
+- [ ] S5.5 parsers + severity util
+- [ ] S5.6 scan runner
+- [ ] S5.7 scan service/controller/routes
+- [ ] S5.8 sample generator
+- [ ] S5.9 zip/parser/scan tests
+
+## Stage 6 — Scan & findings UI
+- [ ] S6.1 upload + scans table
+- [ ] S6.2 scan detail page (polling, filters, triage)
+- [ ] S6.3 findings service + PATCH
+- [ ] S6.4 findings tests
+
+## Stage 7 — Administration
+- [ ] S7.1 admin backend
+- [ ] S7.2 admin pages
+- [ ] S7.3 admin tests
+
+## Stage 8 — Docs, E2E, polish
+- [ ] S8.1 OpenAPI + Swagger UI
+- [ ] S8.2 Playwright E2E
+- [ ] S8.3 accessibility/responsive pass
+- [ ] S8.4 final README
+- [ ] S8.5 test results summary
+
+## Stage 9 — Defense
+- [ ] S9.1 DEFENSE.md
+- [ ] S9.2 presentation
+- [ ] S9.3 demo script + rehearsal
+- [ ] S9.4 Canvas upload
+
+## Change log
+| Date | Change |
+|---|---|
+| 2026-12-07 | Plan created (Stage 0 docs delivered) |

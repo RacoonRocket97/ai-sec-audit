@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+coverage/
+
+# runtime storage (uploads, extracted code)
+backend/storage/*
+!backend/storage/.gitkeep
+
+# generated demo app (contains fake keys)
+samples/out/
+
+# test artifacts
+e2e/test-results/
+e2e/playwright-report/
+
+# logs / OS / editor
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
