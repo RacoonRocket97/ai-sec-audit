@@ -425,4 +425,3 @@ Fake demo accounts created by `npm run db:reset`:
 ## 19. Contribution and Git workflow
 Individual project. **Bekzat** — analysis, design, frontend, backend, database, scanner integration, AI ruleset, tests and documentation.
 
-The project was built in stages, with one meaningful commit per stage in [Conventional Commits](https://www.conventionalcommits.org/) style (`feat(scans): …`, `docs: …`). See `git log` for the full history.
